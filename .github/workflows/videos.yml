@@ -1,9 +1,8 @@
-# Video robot: once a day writes videos.json (with is_short) and commits it.
+# Video robot, manual only. YouTube answers 503 to GitHub's servers, so the
+# daily run is done by robot/run_local.ps1 on the owner's laptop.
 name: videos
 
 on:
-  schedule:
-    - cron: "11 2 * * *"   # every day, 02:11 UTC
   workflow_dispatch:
 
 permissions:
