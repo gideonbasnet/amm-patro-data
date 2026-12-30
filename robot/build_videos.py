@@ -13,6 +13,7 @@ when the feed cannot be read or looks wrong.
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -59,7 +60,11 @@ def is_short(video_id):
 
 
 def read_feed():
-    status, body = _get(FEED)
+    for wait in (0, 20, 40, 80, 120):  # YouTube sometimes answers 503
+        time.sleep(wait)
+        status, body = _get(FEED)
+        if status == 200:
+            break
     if status != 200:
         raise SystemExit("RSS feed answered %s" % status)
     root = ET.fromstring(body)
